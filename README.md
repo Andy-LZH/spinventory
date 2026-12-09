@@ -1,20 +1,41 @@
-# SPINventory project page
+# SPINventory
 
-Project page for *SPINventory: A Dataset for Subpart Instance Segmentation*, published at https://andy-lzh.github.io/spinventory/.
+*SPINventory: A Dataset for Subpart Instance Segmentation*, by Zhuoheng Li and Danna Gurari (University of Colorado Boulder).
 
-The page is static: no build step and only relative links. GitHub Pages serves the `main` branch, so a push updates the site within a minute or two.
+**Project page:** https://andy-lzh.github.io/spinventory/
 
-## Preview
+SPINventory is the first dataset with exhaustive subpart instance segmentation annotations for natural images: 111,468 instances across 9,170 images and 171 subpart categories. It refines the semantic masks of SPIN into instance masks, and its paper benchmarks 26 models on subpart instance segmentation.
 
-Open `index.html` in a browser, or run `python3 -m http.server` in this folder and open http://localhost:8000.
+## Dataset
 
-## Files
+The annotations and evaluation code will be released in this repository.
+
+## Repository layout
 
 | Path | Content |
 |---|---|
-| `index.html` | All text and tables |
-| `static/css/index.css`, `static/js/index.js` | Style, interactive demo, and annotation examples |
-| `static/js/data.js`, `static/images/demo/` | Masks and images of the demo and examples, written by `tools/build_viewer_data.py` |
-| `static/images/figures/` | Figures of the paper, written by `tools/render_figures.py` |
+| `website/` | The project page, published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main` that changes it |
+| `scripts/website/` | Scripts that write the page's demo data and figures |
 
-To change the demo or example images, edit the image ids `DEMO` and `GRID` in `tools/build_viewer_data.py` and run it again.
+## Citation
+
+```bibtex
+@misc{li2026spinventory,
+  title  = {SPINventory: A Dataset for Subpart Instance Segmentation},
+  author = {Zhuoheng Li and Danna Gurari},
+  year   = {2026}
+}
+```
+
+## Project page
+
+The page is static, with no build step and only relative links. To preview it, run `python3 -m http.server -d website` and open http://localhost:8000.
+
+| Path | Content |
+|---|---|
+| `website/index.html` | All text and tables |
+| `website/static/css/index.css`, `website/static/js/index.js` | Style, interactive demo, and annotation examples |
+| `website/static/js/data.js`, `website/static/images/demo/` | Masks and images of the demo and examples, written by `scripts/website/build_viewer_data.py` |
+| `website/static/images/figures/` | Figures of the paper, written by `scripts/website/render_figures.py` |
+
+To change the demo or example images, edit the image ids `DEMO` and `GRID` in `scripts/website/build_viewer_data.py` and run it again.

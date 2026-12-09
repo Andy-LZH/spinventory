@@ -1,6 +1,6 @@
 """Export the paper's figures for the web: plots as SVG, photo figures as WebP.
 
-  python tools/render_figures.py <manuscript repo>
+  python scripts/website/render_figures.py <manuscript repo>
 
 Needs: pymupdf, pillow.
 """
@@ -9,7 +9,7 @@ import pymupdf
 from PIL import Image
 
 src = pathlib.Path(sys.argv[1]) / "main/figures"
-out = pathlib.Path(__file__).resolve().parent.parent / "static/images/figures"
+out = pathlib.Path(__file__).resolve().parents[2] / "website/static/images/figures"
 
 
 def raster(name, width):

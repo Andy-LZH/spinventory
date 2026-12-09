@@ -1,8 +1,8 @@
-"""Build static/js/data.js and static/images/demo/*.webp for the interactive demo and the gallery.
+"""Build website/static/js/data.js and website/static/images/demo/*.webp for the interactive demo and the gallery.
 
 Masks are traced from the COCO RLEs into SVG paths, so the page needs no server and no mask decoder.
 
-  python tools/build_viewer_data.py --gt <test annotations, COCO json> --images <test image folder> \
+  python scripts/website/build_viewer_data.py --gt <test annotations, COCO json> --images <test image folder> \
       --sam3 <S.results.json.gz> --astra <S.results.json.gz> --sam3ft <S.results.json.gz>
 
 Each prediction is stored as [path, index of the instance it matches or -1, IoU]. A match is one-to-one with IoU of at
@@ -24,8 +24,8 @@ MODELS = ("sam3", "astra", "sam3ft")
 for a in ("gt", "images", *MODELS):
     ap.add_argument("--" + a, required=True)
 args = ap.parse_args()
-root = pathlib.Path(__file__).resolve().parent.parent
-out = root / "static/images/demo"
+site = pathlib.Path(__file__).resolve().parents[2] / "website"
+out = site / "static/images/demo"
 for f in out.glob("*.webp"):
     f.unlink()
 
@@ -90,7 +90,7 @@ def record(i, with_pred):
 
 
 data = {"demo": [record(i, True) for i in DEMO], "grid": [record(i, False) for i in GRID]}
-(root / "static/js/data.js").write_text("window.SPINVENTORY = " + json.dumps(data, separators=(",", ":")) + ";\n")
+(site / "static/js/data.js").write_text("window.SPINVENTORY = " + json.dumps(data, separators=(",", ":")) + ";\n")
 for d in data["demo"]:
     n = sum(len(c["gt"]) for c in d["cats"])
     print(d["file"], d["object"], n, {m: (sum(p[1] >= 0 for c in d["cats"] for p in c[m]), sum(len(c[m]) for c in d["cats"])) for m in MODELS})
