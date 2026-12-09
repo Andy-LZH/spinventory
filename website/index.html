@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPINventory: A Dataset for Subpart Instance Segmentation</title>
 <meta name="description" content="SPINventory is the first dataset with exhaustive subpart instance segmentation annotations for natural images: 111,468 instances, 9,170 images, 171 subpart categories.">
-<!-- Draft: keeps search engines away. Delete this line when the site goes public. -->
-<meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,7 +57,7 @@
       <div id="viewer"></div>
       <p class="hint" id="hint" aria-live="polite">Point at a mask to see its label and IoU.</p>
     </div>
-    <p class="note">Images are from the SPINventory test split. A mask matches an instance when their IoU is at least 0.5, with at most one mask per instance, as for F1 in the benchmark. SAM3-FT is SAM3 fine-tuned on the SPINventory training split, and GPT-6 Astra returns polygons. We show predictions above each model's score threshold, for subpart categories present in the image.</p>
+    <p class="note">Images are from the SPINventory test split. Each shows at least half of the subpart categories of its object category, and for most of its subparts the mean IoU of the three models is at or above the median for that subpart category over the test split. A mask matches an instance when their IoU is at least 0.5, with at most one mask per instance, as for F1 in the benchmark. SAM3-FT is SAM3 fine-tuned on the SPINventory training split, and GPT-6 Astra returns polygons. We show predictions above each model's score threshold, for subpart categories present in the image.</p>
     <noscript><p class="note">The demo needs JavaScript.</p></noscript>
   </div>
 </section>

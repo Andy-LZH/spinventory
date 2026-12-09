@@ -15,7 +15,10 @@ import cv2
 from PIL import Image
 from pycocotools import mask as M
 
-DEMO = [608, 648, 783, 623, 508, 100, 401, 11]                       # test image ids; the first one opens the demo
+# Demo images (test image ids): each shows at least half of its object category's subpart categories, and for most of
+# its subparts the three models' mean IoU (iou_union of the image-subpart pair) is at or above that subpart category's
+# median over the test split. Among those, images with faces, watermarks, or visible annotation slips were skipped.
+DEMO = [626, 612, 648, 783, 440, 177, 366, 26]
 GRID = [766, 721, 796, 876, 445, 409, 29, 94, 315, 726, 574, 216]
 UP = 4                                                              # trace at 4x for smooth outlines
 
