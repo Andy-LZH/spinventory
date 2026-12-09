@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPINventory: A Dataset for Subpart Instance Segmentation</title>
+<meta name="description" content="SPINventory is the first dataset with exhaustive subpart instance segmentation annotations for natural images: 111,468 instances, 9,170 images, 171 subpart categories.">
+<!-- Draft: keeps search engines away. Delete this line when the site goes public. -->
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+
+<header class="hero">
+  <h1>SPINventory<span>A Dataset for Subpart Instance Segmentation</span></h1>
+  <p class="authors"><a href="https://andy-lzh.github.io/">Zhuoheng Li</a>, <a href="https://dannagurari.colorado.edu/">Danna Gurari</a></p>
+  <p class="affil">University of Colorado Boulder</p>
+  <!-- Links: when one is ready, replace <span class="btn soon">…</span> with <a class="btn" href="…">…</a>. -->
+  <p class="links">
+    <span class="btn soon">Paper <small>coming soon</small></span>
+    <span class="btn soon">Code <small>coming soon</small></span>
+    <span class="btn soon">Dataset <small>coming soon</small></span>
+    <a class="btn" href="#interactive-demo">Interactive demo</a>
+    <a class="btn" href="#benchmark">Results</a>
+  </p>
+</header>
+
+<main>
+<section class="teaser col">
+  <div class="teaser-row">
+    <figure><img src="static/images/figures/teaser_boat.webp" width="1171" height="780" alt="Sailing ship with each sail, mast, and window in its own color"><figcaption><b>Boat</b> 35 instances, 8 categories</figcaption></figure>
+    <figure><img src="static/images/figures/teaser_biped.webp" width="1171" height="780" alt="Orangutan on a rope with each arm, head, and torso subpart in its own color"><figcaption><b>Biped</b> 27 instances, 19 categories</figcaption></figure>
+    <figure><img src="static/images/figures/teaser_bicycle.webp" width="1171" height="780" alt="Tandem bicycle with each tire, rim, tube, and pedal in its own color"><figcaption><b>Bicycle</b> 38 instances, 18 categories</figcaption></figure>
+    <figure><img src="static/images/figures/teaser_reptile.webp" width="1171" height="780" alt="Komodo dragon with each leg, head, and torso subpart in its own color"><figcaption><b>Reptile</b> 27 instances, 15 categories</figcaption></figure>
+  </div>
+  <p class="lead"><b>SPINventory</b> is the first dataset with exhaustive subpart instance segmentation annotations for natural images: every instance of each predefined subpart category has its own mask.</p>
+</section>
+
+<section class="col" id="abstract">
+  <h2>Abstract</h2>
+  <p>Subpart instance segmentation entails recognizing and segmenting every instance belonging to predefined subpart categories within an object. We introduce SPINventory, the first dataset with exhaustive subpart instance segmentation annotations for natural images. It contains 111,468 instances across 9,170 images and 171 subpart categories. We first characterize SPINventory and then benchmark 26 models representing four model families on it: open-vocabulary instance segmentation, object decomposition, interactive segmentation, and segmentation-free instance recognition models. Our results reveal that existing models struggle to distinguish individual subpart instances, even when provided with ground-truth category labels or spatial cues. We will publicly share SPINventory to facilitate community progress.</p>
+</section>
+
+<section class="tint" id="interactive-demo">
+  <div class="col">
+    <h2>Interactive Demo</h2>
+    <p class="sub">Select an image to compare the ground truth of all its subparts with the predictions of three models. <br>Point at a mask to find the same instance in every panel.</p>
+    <div class="panel">
+      <div class="thumbs" id="thumbs" role="group" aria-label="Select an image"></div>
+      <div class="legend">
+        <span><i class="sw hit"></i>Matches the instance of the same color</span>
+        <span><i class="sw miss"></i>Matches no instance</span>
+        <label><input type="checkbox" id="outline" checked><i class="sw gt"></i>Ground-truth outline, dashed if missed</label>
+      </div>
+      <div id="viewer"></div>
+      <p class="hint" id="hint" aria-live="polite">Point at a mask to see its label and IoU.</p>
+    </div>
+    <p class="note">Images are from the SPINventory test split. A mask matches an instance when their IoU is at least 0.5, with at most one mask per instance, as for F1 in the benchmark. SAM3-FT is SAM3 fine-tuned on the SPINventory training split, and GPT-6 Astra returns polygons. We show predictions above each model's score threshold, for subpart categories present in the image.</p>
+    <noscript><p class="note">The demo needs JavaScript.</p></noscript>
+  </div>
+</section>
+
+<section class="col" id="examples">
+  <h2>Annotation Examples</h2>
+  <p class="sub">Hover over any subpart, or tap it, to see its label. Open an image to browse all of its subpart categories.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="dataset">
+  <div class="col">
+    <h2>The SPINventory Dataset</h2>
+    <p>Objects often contain multiple instances of the same subpart, such as a bicycle's two wheels each having their own tire, rim, and hub. SPIN groups these instances into one semantic mask, and ADE20K and PartImageNet++ (PIN++) do not annotate every instance of each subpart category. SPINventory annotates them exhaustively.</p>
+  </div>
+  <div class="scroll col">
+    <table>
+      <caption>Global characteristics of three datasets' subpart instances.</caption>
+      <thead><tr><th>Dataset</th><th>Instances</th><th>Images</th><th>Categories</th><th>Exhaustive</th></tr></thead>
+      <tbody>
+        <tr><td>PIN++</td><td>17,160</td><td>8,326</td><td>111</td><td>No</td></tr>
+        <tr><td>ADE20K</td><td>32,963</td><td>4,442</td><td>480</td><td>No</td></tr>
+        <tr class="ours"><td>SPINventory</td><td>111,468</td><td>9,170</td><td>171</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair col">
+    <figure><img loading="lazy" src="static/images/figures/subpart_count_boxplots.svg" alt="Box plots of subpart instances per image and per category for PIN++, ADE20K, and SPINventory"><figcaption><b>Subpart instance counts.</b> SPINventory contains 12.2 subpart instances per image on average, compared to 7.4 for ADE20K and 2.1 for PIN++.</figcaption></figure>
+    <figure><img loading="lazy" src="static/images/figures/instance_count_histogram.svg" alt="Histogram of the number of instances per semantic mask, from 1 to 42"><figcaption><b>Instances per semantic mask.</b> A single image contains as many as 42 instances of one subpart category.</figcaption></figure>
+  </div>
+</section>
+
+<section class="tint" id="benchmark">
+  <div class="col">
+    <h2>Benchmark</h2>
+    <p>We benchmark 26 models from four model families on the SPINventory test split. <i>mAP</i> and <i>F1</i> evaluate instance segmentation, and <i>gIoU</i> evaluates semantic segmentation. All scores are percentages.</p>
+
+    <h3>Open-vocabulary instance segmentation</h3>
+    <p><b>Locating subparts remains a fundamental challenge.</b> Models receive a subpart category as text and segment every instance. Even the top-performing SAM3-based models achieve only approximately 55% gIoU, although this metric does not require separating instances.</p>
+    <div class="scroll"><table>
+      <caption>Open-vocabulary subpart instance segmentation. s/pair: seconds per image–subpart pair.</caption>
+      <thead><tr><th>Method</th><th>mAP ↑</th><th>F1 ↑</th><th>gIoU ↑</th><th>s/pair ↓</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="5">Noun-phrase prompts</td></tr>
+        <tr><td>SAM3</td><td>9.0</td><td><b>29.6</b></td><td>54.9</td><td>0.12</td></tr>
+        <tr><td>SAM3.1</td><td>8.5</td><td>28.6</td><td><b>55.7</b></td><td>0.12</td></tr>
+        <tr><td>SAM3-I</td><td><b>9.1</b></td><td>29.3</td><td>55.5</td><td>0.12</td></tr>
+        <tr class="group"><td colspan="5">Instruction-following prompts</td></tr>
+        <tr><td>Qwen3-VL→SAM3</td><td>7.7</td><td>26.3</td><td>52.7</td><td>0.15</td></tr>
+        <tr><td>InstructSAM</td><td>3.1</td><td>8.7</td><td>43.2</td><td>0.45</td></tr>
+        <tr><td>SetCon</td><td>2.9</td><td>10.7</td><td>21.5</td><td>1.59</td></tr>
+        <tr><td>Sa2VA</td><td>1.1</td><td>6.0</td><td>11.1</td><td>0.77</td></tr>
+        <tr><td>SAMTok</td><td>1.4</td><td>8.5</td><td>19.8</td><td>1.30</td></tr>
+        <tr><td>GLaMM</td><td>1.2</td><td>5.5</td><td>8.7</td><td>1.64</td></tr>
+        <tr><td>LISA</td><td>0.3</td><td>2.3</td><td>6.5</td><td>0.81</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">GPT-6 Astra is evaluated only on subpart categories present in the image. On those image–subpart pairs, it achieves 32.1% F1 and 12.8% mAP, compared to 32.8% and 11.3% for SAM3.</p>
+
+    <h3>Object decomposition</h3>
+    <p><b>Strong part-level performance does not generalize to subparts.</b> PartGLEE achieves the highest object and part mAP (76.5% and 51.1%), yet only 6.7% on subparts.</p>
+    <div class="scroll"><table class="levels">
+      <caption>Object, part, and subpart results. O/P→S: the model receives the parent object or the parent part as context for each subpart.</caption>
+      <thead>
+        <tr><th rowspan="2">Method</th><th colspan="2">Object</th><th colspan="2">Part</th><th colspan="2">Subpart</th></tr>
+        <tr><th>mAP</th><th>F1</th><th>mAP</th><th>F1</th><th>mAP</th><th>F1</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>VLPart</td><td>31.0</td><td>51.9</td><td>45.2</td><td>73.1</td><td>3.7</td><td>10.9</td></tr>
+        <tr><td>VLPart w/o PartImageNet</td><td>42.8</td><td>51.4</td><td>14.1</td><td>25.8</td><td>3.3</td><td>10.1</td></tr>
+        <tr><td>PartGLEE, O→S</td><td rowspan="2"><b>76.5</b></td><td rowspan="2"><b>93.4</b></td><td rowspan="2"><b>51.1</b></td><td rowspan="2"><b>78.2</b></td><td>6.7</td><td>17.8</td></tr>
+        <tr><td>PartGLEE, P→S</td><td>7.0</td><td>18.3</td></tr>
+        <tr><td>LangHOPS, O→S</td><td rowspan="2">68.4</td><td rowspan="2">88.0</td><td rowspan="2">39.2</td><td rowspan="2">68.5</td><td>3.1</td><td>9.6</td></tr>
+        <tr><td>LangHOPS, P→S</td><td>3.0</td><td>8.7</td></tr>
+        <tr><td>SAM3</td><td>64.8</td><td>75.7</td><td>28.7</td><td>50.1</td><td><b>9.0</b></td><td><b>29.6</b></td></tr>
+        <tr class="group"><td colspan="7">Fine-tuned on SPINventory</td></tr>
+        <tr><td>PartGLEE-FT, O→S</td><td rowspan="2"><b>81.6</b></td><td rowspan="2"><b>97.7</b></td><td rowspan="2"><b>53.5</b></td><td rowspan="2"><b>82.6</b></td><td>15.1</td><td>44.1</td></tr>
+        <tr><td>PartGLEE-FT, P→S</td><td>14.4</td><td>43.5</td></tr>
+        <tr><td>SAM3-FT</td><td>57.7</td><td>81.5</td><td>30.7</td><td>57.6</td><td><b>18.1</b></td><td><b>46.7</b></td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Interactive segmentation</h3>
+    <p><b>Accurate boxes help, and points offer little benefit.</b> With one ground-truth box per instance, SAM3 achieves 84.2% F1, compared to 29.7% with the centroid. Treating each ground-truth box as the mask already achieves 71.0% F1, so much of the gain comes from knowing where each instance is.</p>
+    <div class="scroll"><table class="cue">
+      <caption>Interactive subpart segmentation with one prompt per instance. <sup>◇</sup>Queried only on subparts present in the image.</caption>
+      <thead><tr><th>Method</th><th>Cue</th><th>mAP</th><th>F1</th><th>gIoU</th><th>Time (s)</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2">SAM3</td><td>Centroid</td><td>9.2</td><td>29.7</td><td>31.1</td><td>1.3</td></tr>
+        <tr><td>GT box</td><td><b>38.7</b></td><td><b>84.2</b></td><td><b>65.9</b></td><td>0.7</td></tr>
+        <tr><td rowspan="2">SAM2.1-L</td><td>Centroid</td><td><b>11.1</b></td><td><b>30.7</b></td><td><b>32.5</b></td><td>0.6</td></tr>
+        <tr><td>GT box</td><td>35.2</td><td>80.9</td><td>63.6</td><td>0.5</td></tr>
+        <tr><td rowspan="2">SAM2.1-S</td><td>Centroid</td><td>10.0</td><td>29.9</td><td>31.7</td><td>0.5</td></tr>
+        <tr><td>GT box</td><td>36.4</td><td>81.5</td><td>63.9</td><td>0.3</td></tr>
+        <tr><td rowspan="2">SAM-H</td><td>Centroid</td><td>10.9</td><td>28.6</td><td>29.0</td><td>1.8</td></tr>
+        <tr><td>GT box</td><td>29.4</td><td>74.0</td><td>58.8</td><td>1.5</td></tr>
+        <tr><td rowspan="2">HQ-SAM-H</td><td>Centroid</td><td>8.7</td><td>24.7</td><td>23.1</td><td>1.9</td></tr>
+        <tr><td>GT box</td><td>29.6</td><td>73.4</td><td>58.8</td><td>1.1</td></tr>
+        <tr><td>Semantic-SAM-L</td><td>Centroid</td><td>10.1</td><td>26.8</td><td>26.9</td><td>0.7</td></tr>
+        <tr><td>UnSAMv2+</td><td>Centroid</td><td>4.5</td><td>24.9</td><td>31.6</td><td>1.1</td></tr>
+        <tr class="group"><td colspan="6">Automatically generated boxes</td></tr>
+        <tr><td>GPT-6 Astra<sup>◇</sup>→SAM3</td><td>Box</td><td>15.5</td><td>34.3</td><td>38.2</td><td>255.2</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Segmentation-free instance recognition</h3>
+    <p><b>Models struggle even when they only count or point.</b> The top-performing pointing model achieves 32.0% accuracy. Counting reaches 59.7%, below the 80.6% obtained by predicting each category's most common training count without examining the image.</p>
+    <div class="scroll"><table>
+      <caption>Point and count accuracy on the 7,889 test image–subpart pairs in which the subpart is present.</caption>
+      <thead><tr><th>Method</th><th>Point accuracy ↑</th><th>Count accuracy ↑</th></tr></thead>
+      <tbody>
+        <tr><td>MolmoPoint-8B</td><td><b>32.0</b></td><td>53.8</td></tr>
+        <tr><td>Molmo2-8B</td><td>30.2</td><td>51.6</td></tr>
+        <tr><td>Qwen3.5-9B</td><td>24.0</td><td>55.7</td></tr>
+        <tr><td>Qwen3-VL-8B</td><td>6.6</td><td><b>59.7</b></td></tr>
+        <tr><td>SAM3</td><td>17.8</td><td>–</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="col" id="BibTeX">
+  <div class="bibhead"><h2>BibTeX</h2><button type="button" class="btn" id="copy">Copy</button></div>
+  <pre id="bib">@misc{li2026spinventory,
+  title  = {SPINventory: A Dataset for Subpart Instance Segmentation},
+  author = {Zhuoheng Li and Danna Gurari},
+  year   = {2026}
+}</pre>
+</section>
+</main>
+
+<footer>
+  <p>SPINventory extends SPIN, which builds on PartImageNet and ImageNet. Images belong to their original copyright holders and are shown for research purposes.</p>
+  <p>Page layout inspired by <a href="https://glab-caltech.github.io/converseg/">ConverSeg</a> and <a href="https://nerfies.github.io/">Nerfies</a>.</p>
+</footer>
+
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-head">
+    <p id="modal-title"></p>
+    <button type="button" class="btn" id="prev">Previous</button><button type="button" class="btn" id="next">Next</button><button type="button" class="btn" id="modal-close">Close</button>
+  </div>
+  <div class="explore"><div id="modal-image"></div><div class="cats" id="cats" role="group" aria-label="Subpart categories"></div></div>
+</dialog>
+
+<script src="static/js/data.js"></script>
+<script src="static/js/index.js"></script>
+</body>
+</html>
