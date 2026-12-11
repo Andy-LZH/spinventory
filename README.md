@@ -2,6 +2,7 @@
 
 *SPINventory: A Dataset for Subpart Instance Segmentation*, by Zhuoheng Li and Danna Gurari (University of Colorado Boulder).
 
+**Paper:** [arXiv:2612.15866](https://arxiv.org/abs/2612.15866)  
 **Project page:** https://andy-lzh.github.io/spinventory/
 
 SPINventory is the first dataset with exhaustive subpart instance segmentation annotations for natural images: 111,468 instances across 9,170 images and 171 subpart categories. It refines the semantic masks of SPIN into instance masks, and its paper benchmarks 26 models on subpart instance segmentation.
@@ -21,9 +22,13 @@ The annotations and evaluation code will be released in this repository.
 
 ```bibtex
 @misc{li2026spinventory,
-  title  = {SPINventory: A Dataset for Subpart Instance Segmentation},
-  author = {Zhuoheng Li and Danna Gurari},
-  year   = {2026}
+  title         = {SPINventory: A Dataset for Subpart Instance Segmentation},
+  author        = {Zhuoheng Li and Danna Gurari},
+  year          = {2026},
+  eprint        = {2612.15866},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.15866}
 }
 ```
 
